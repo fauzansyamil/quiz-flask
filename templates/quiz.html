@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block title %}Kuis - AI Learning Quiz{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8 mx-auto">
+        <!-- Skor User -->
+        <div class="card shadow mb-3 bg-light">
+            <div class="card-body text-center">
+                <h5>Skor Anda: <span class="badge bg-success fs-4">{{ current_score }}</span></h5>
+            </div>
+        </div>
+
+        <!-- Pertanyaan Kuis -->
+        <div class="card shadow">
+            <div class="card-header bg-warning text-dark">
+                <h4 class="mb-0">❓ Pertanyaan Kuis</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="mb-4">{{ question.question }}</h5>
+
+                <form method="POST" action="{{ url_for('quiz') }}">
+                    <input type="hidden" name="question_id" value="{{ question.id }}">
+
+                    <div class="mb-3">
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="answer" 
+                                   id="choice1" value="1" required>
+                            <label class="form-check-label" for="choice1">
+                                <strong>A.</strong> {{ question.choice1 }}
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="answer" 
+                                   id="choice2" value="2">
+                            <label class="form-check-label" for="choice2">
+                                <strong>B.</strong> {{ question.choice2 }}
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="answer" 
+                                   id="choice3" value="3">
+                            <label class="form-check-label" for="choice3">
+                                <strong>C.</strong> {{ question.choice3 }}
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="answer" 
+                                   id="choice4" value="4">
+                            <label class="form-check-label" for="choice4">
+                                <strong>D.</strong> {{ question.choice4 }}
+                            </label>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-lg w-100">
+                        Kirim Jawaban
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Link ke Leaderboard -->
+        <div class="text-center mt-3">
+            <a href="{{ url_for('leaderboard') }}" class="btn btn-outline-success">
+                🏆 Lihat Papan Peringkat
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}Registrasi - AI Learning Quiz{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-6 mx-auto">
+        <div class="card shadow">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📝 Registrasi Akun Baru</h4>
+            </div>
+            <div class="card-body">
+                <form method="POST" action="{{ url_for('register') }}">
+                    <div class="mb-3">
+                        <label for="username" class="form-label">Username:</label>
+                        <input type="text" class="form-control" id="username" name="username" 
+                               placeholder="Username unik" required>
+                        <small class="text-muted">Username harus unik dan tidak bisa diubah.</small>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="nickname" class="form-label">Nickname:</label>
+                        <input type="text" class="form-control" id="nickname" name="nickname" 
+                               placeholder="Nama panggilan" required>
+                        <small class="text-muted">Nickname akan ditampilkan di papan peringkat.</small>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="password" class="form-label">Password:</label>
+                        <input type="password" class="form-control" id="password" name="password" 
+                               placeholder="Password" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="confirm_password" class="form-label">Konfirmasi Password:</label>
+                        <input type="password" class="form-control" id="confirm_password" 
+                               name="confirm_password" placeholder="Ketik ulang password" required>
+                    </div>
+
+                    <button type="submit" class="btn btn-success w-100">Daftar</button>
+                </form>
+
+                <hr>
+                <p class="text-center mb-0">
+                    Sudah punya akun? <a href="{{ url_for('login') }}">Login di sini</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

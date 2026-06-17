@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block title %}Papan Peringkat - AI Learning Quiz{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8 mx-auto">
+        <div class="card shadow">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">🏆 Papan Peringkat</h4>
+            </div>
+            <div class="card-body">
+                {% if users %}
+                <div class="table-responsive">
+                    <table class="table table-striped table-hover">
+                        <thead class="table-dark">
+                            <tr>
+                                <th class="text-center">Peringkat</th>
+                                <th>Nickname</th>
+                                <th class="text-center">Skor</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for user in users %}
+                            <tr {% if loop.index <= 3 %}class="table-warning"{% endif %}>
+                                <td class="text-center">
+                                    {% if loop.index == 1 %}
+                                        🥇
+                                    {% elif loop.index == 2 %}
+                                        🥈
+                                    {% elif loop.index == 3 %}
+                                        🥉
+                                    {% else %}
+                                        {{ loop.index }}
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    <strong>{{ user.nickname }}</strong>
+                                    {% if session.get('nickname') == user.nickname %}
+                                        <span class="badge bg-info">Anda</span>
+                                    {% endif %}
+                                </td>
+                                <td class="text-center">
+                                    <span class="badge bg-success">{{ user.score }}</span>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="alert alert-info text-center">
+                    Belum ada data peringkat. Jadilah yang pertama!
+                </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Tombol Kembali -->
+        <div class="text-center mt-3">
+            {% if 'user_id' in session %}
+            <a href="{{ url_for('quiz') }}" class="btn btn-primary">
+                Kembali ke Kuis
+            </a>
+            {% else %}
+            <a href="{{ url_for('index') }}" class="btn btn-outline-secondary">
+                Kembali ke Beranda
+            </a>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

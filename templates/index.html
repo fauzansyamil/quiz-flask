@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% block title %}Beranda - AI Learning Quiz{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8 mx-auto">
+        <div class="card shadow">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">🌤️ Widget Ramalan Cuaca 3 Hari</h4>
+            </div>
+            <div class="card-body">
+                <!-- Form Input Kota -->
+                <form method="POST" action="{{ url_for('weather') }}">
+                    <div class="mb-3">
+                        <label for="city" class="form-label">Masukkan Nama Kota:</label>
+                        <div class="input-group">
+                            <input type="text" class="form-control" id="city" name="city" 
+                                   placeholder="Contoh: Jakarta" required>
+                            <button type="submit" class="btn btn-primary">Cek Cuaca</button>
+                        </div>
+                    </div>
+                </form>
+
+                <!-- Instruksi jika API Key belum diset -->
+                {% if not config.get('OWM_API_KEY') %}
+                <div class="alert alert-warning mt-3">
+                    <strong>⚠️ Perhatian:</strong> API Key OpenWeatherMap belum diatur!<br>
+                    Silakan set environment variable <code>OWM_API_KEY</code> dengan API key Anda.
+                    <br><small>Dapatkan API key gratis di: <a href="https://openweathermap.org/api" target="_blank">https://openweathermap.org/api</a></small>
+                </div>
+                {% endif %}
+
+                <!-- Tampilan Hasil Ramalan Cuaca -->
+                {% if forecast %}
+                <div class="mt-4">
+                    <h5 class="text-center mb-3">Ramalan Cuaca untuk <strong>{{ city }}</strong></h5>
+                    <div class="table-responsive">
+                        <table class="table table-bordered table-hover">
+                            <thead class="table-primary">
+                                <tr>
+                                    <th>Tanggal</th>
+                                    <th>Hari</th>
+                                    <th>Suhu Siang (°C)</th>
+                                    <th>Suhu Malam (°C)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for day in forecast %}
+                                <tr>
+                                    <td>{{ day.date }}</td>
+                                    <td><strong>{{ day.day_name }}</strong></td>
+                                    <td class="text-center">
+                                        <span class="badge bg-warning text-dark">{{ day.temp_day }}°C</span>
+                                    </td>
+                                    <td class="text-center">
+                                        <span class="badge bg-info">{{ day.temp_night }}°C</span>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Informasi Tambahan -->
+        <div class="card shadow mt-4">
+            <div class="card-body text-center">
+                <h5>Selamat Datang di AI Learning Quiz! 🎯</h5>
+                <p class="text-muted">
+                    Platform pembelajaran interaktif tentang Kecerdasan Buatan dan Python.
+                </p>
+                {% if 'user_id' not in session %}
+                <a href="{{ url_for('register') }}" class="btn btn-success">Daftar Sekarang</a>
+                <a href="{{ url_for('login') }}" class="btn btn-outline-primary">Login</a>
+                {% else %}
+                <a href="{{ url_for('quiz') }}" class="btn btn-primary">Mulai Kuis</a>
+                <a href="{{ url_for('leaderboard') }}" class="btn btn-outline-success">Lihat Peringkat</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
